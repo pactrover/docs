@@ -74,20 +74,15 @@ Reward amounts are guidelines and may change over time. If reward amounts change
 4. Explain what changed and why it matters.
 5. Respond to maintainer review.
 6. If the PR qualifies, maintainers add the reward-tier label before merge.
-7. If the reward bot asks for an address, add your public `atto://…` receiving address to the **PR description**. Check the address in the bot's follow-up comment before merge.
-8. After merge, the bot posts the Send block hash. Use it to [check and receive your reward](#receive-your-reward).
+7. If the reward bot asks for an address, add your public `atto://…` receiving address to the **PR description**, even if the PR has already merged. Check the address in the bot's follow-up comment.
+8. When the bot says the reward was sent, use the Send block hash from that comment to [verify your reward](#verify-your-reward).
 
 For security vulnerabilities, skip the public PR and use the private security flow instead.
 
-## Receive your reward
+## Verify your reward
 
-Paste the Send block hash from the bot's comment into the [Atto explorer](/explorer). Check **Receiver** against your address and **Amount** against the reward tier. Your wallet credits the reward with a separate Open block for a new account or a Receive block for an existing account.
+1. Paste the Send block hash into the [Atto explorer](/explorer). Check **Receiver** against your public receiving address and **Amount** against the expected reward.
+2. Follow **Receiver** to the receiving account. In **Transaction history**, open a candidate **Open** block (if this reward opened the account) or **Receive** block (if the account already existed).
+3. Expand **More details** and check that **Send transaction** matches the full Send block hash from the bot. Rewards with the same amount and sender can have different Send hashes.
 
-If you use the [Atto CLI](/docs/integration/cli), select the wallet and account index for the address in your PR. For example, to check pending payments for account `0`, run `atto receivables --index 0`. If the bot's hash appears, replace `SEND_HASH` below with that hash to receive just this reward and check the balance.
-
-```sh
-atto receive SEND_HASH --index 0
-atto balances --index 0
-```
-
-If your wallet received the reward automatically, open your account in the explorer. Under **Transaction history**, select the hash of the **Open** or **Receive** block. Expand **More details** and check that **Send transaction** matches the Send block hash in the bot's PR comment.
+If you can see the Send but haven't found a matching Open or Receive, the reward was sent but you haven't verified the credit. Web Wallet receives automatically; receiving steps vary across wallets and integrations. The explorer check itself doesn't require a wallet or CLI.
